@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vm-hands"
+version = "0.1.0"
+description = "Give any AI agent a virtual machine it can see and drive: GPT computer-use actions, a browser and a Linux shell over MCP, with a viewer that lets a person take control."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "su-mi-ka" }]
+dependencies = ["mcp>=2.4,<3"]
+keywords = ["mcp", "computer-use", "agent", "xdotool", "virtual-machine", "marionette"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.scripts]
+vm-hands = "vm_hands.cli:main"
+
+[tool.setuptools]
+packages = ["vm_hands"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
