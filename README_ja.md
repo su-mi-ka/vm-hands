@@ -14,7 +14,7 @@ computer-use と同じ手）、仮想マシンの中の Firefox、Linux のシ�
 ## 入れ方
 
 ```
-pip install vm-hands
+pip install git+https://github.com/su-mi-ka/vm-hands
 ```
 
 ## 設定

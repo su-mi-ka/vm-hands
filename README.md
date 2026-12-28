@@ -27,7 +27,7 @@ standard library only. The VM needs `Xvfb`, a window manager, `xdotool`, ImageMa
 ## Install
 
 ```
-pip install vm-hands          # Python 3.11+, one dependency: mcp>=2.4,<3
+pip install git+https://github.com/su-mi-ka/vm-hands   # Python 3.11+, one dependency: mcp>=2.4,<3
 ```
 
 ## Configure
