@@ -11,6 +11,20 @@ lets you **Take control** at any moment and **Give back** when you are done.
 - `computer` accepts a model's `computer_call` as is, including batched `actions`.
 - Runs nothing on your own desktop: everything happens on a separate X screen inside the VM.
 
+## Quick start (Docker, Claude Code)
+
+No clone needed. The first line builds the VM and takes a few minutes; the image is about 1.4 GB.
+
+```
+docker build -t vm-hands-vm https://github.com/su-mi-ka/vm-hands.git
+docker run -d --name vm-hands-vm --shm-size=1g vm-hands-vm
+pip install git+https://github.com/su-mi-ka/vm-hands
+claude mcp add vm-hands -e VM_HANDS_TRANSPORT=docker -e VM_HANDS_TARGET=vm-hands-vm -e VM_HANDS_USER=agent -e VM_HANDS_WM=openbox -- vm-hands serve
+```
+
+Then ask your agent to open a page in the VM and show you the screen. If the client cannot find
+`vm-hands`, write the full path of the installed command instead.
+
 ## How it fits together
 
 ```
@@ -66,12 +80,6 @@ vm-hands check                     # is the VM ready? (lists missing tools)
 vm-hands serve                     # MCP over stdio (what most clients start)
 vm-hands serve --http 127.0.0.1:8765   # MCP over streamable HTTP
 vm-hands view                      # the viewer window
-```
-
-Example for Claude Code:
-
-```
-claude mcp add vm-hands -e VM_HANDS_TRANSPORT=docker -e VM_HANDS_TARGET=vm-hands-vm -e VM_HANDS_USER=agent -e VM_HANDS_WM=openbox -- vm-hands serve
 ```
 
 Keep `--http` on 127.0.0.1 unless you put authentication in front of it.

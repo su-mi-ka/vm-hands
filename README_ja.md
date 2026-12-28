@@ -5,6 +5,20 @@ computer-use と同じ手）、仮想マシンの中の Firefox、Linux のシ�
 小さな窓でエージェントが動かしている画面を見られて、いつでも「操作を奪う」で人が操作を取れ、
 終わったら「返す」で戻せます。
 
+## いちばん短い始め方（Docker と Claude Code）
+
+クローンは要りません。最初の一行で仮想マシンを作ります。数分かかって、大きさは 1.4GB ほどです。
+
+```
+docker build -t vm-hands-vm https://github.com/su-mi-ka/vm-hands.git
+docker run -d --name vm-hands-vm --shm-size=1g vm-hands-vm
+pip install git+https://github.com/su-mi-ka/vm-hands
+claude mcp add vm-hands -e VM_HANDS_TRANSPORT=docker -e VM_HANDS_TARGET=vm-hands-vm -e VM_HANDS_USER=agent -e VM_HANDS_WM=openbox -- vm-hands serve
+```
+
+あとは「仮想マシンでこの頁を開いて、画面を見せて」と頼むだけです。`vm-hands` が見つからないと
+言われたら、入れた場所のフルパスで書いてください。
+
 ## しくみ
 
 `vm_hands/agent.py` だけを仮想マシンへ写し、そこで `python3` で走らせます（標準ライブラリだけ）。

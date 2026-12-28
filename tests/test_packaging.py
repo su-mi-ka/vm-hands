@@ -102,3 +102,23 @@ def test_dockerfile_builds_the_vm_side_on_debian_slim():
     for pkg in ("xvfb", "xdotool", "imagemagick", "firefox", "python3"):
         assert pkg in low, pkg
     assert any(wm in low for wm in ("xfwm4", "openbox", "fluxbox", "matchbox-window-manager")), "no window manager"
+
+
+def test_quick_start_works_from_nothing():
+    """README (both languages): the Docker quick start needs no clone, and the container it makes is the one it hands to the client."""
+    for name in ("README.md", "README_ja.md"):
+        text = (ROOT / name).read_text(encoding="utf-8")
+        built = re.search(r"^docker build -t (\S+) https://github\.com/su-mi-ka/vm-hands\.git$", text, re.M)
+        assert built, f"{name}: no clone-free docker build line"
+        ran = re.search(r"^docker run -d --name (\S+) --shm-size=1g (\S+)$", text, re.M)
+        assert ran, f"{name}: no docker run line"
+        assert ran.group(2) == built.group(1), name
+        added = re.search(r"^claude mcp add vm-hands (.+) -- vm-hands serve$", text, re.M)
+        assert added, f"{name}: no claude mcp add line"
+        env = dict(re.findall(r"-e (VM_HANDS_\w+)=(\S+)", added.group(1)))
+        assert env.get("VM_HANDS_TRANSPORT") == "docker", name
+        assert env.get("VM_HANDS_TARGET") == ran.group(1), name
+        assert text.index(built.group(0)) < text.index(ran.group(0)) < text.index(added.group(0)), name
+        dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
+        assert f"USER {env.get('VM_HANDS_USER')}" in dockerfile, name
+        assert env.get("VM_HANDS_WM", "?") in dockerfile, name
