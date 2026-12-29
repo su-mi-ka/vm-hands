@@ -7,6 +7,7 @@ from typing import Any
 from mcp.server.mcpserver import MCPServer
 from mcp.types import CallToolResult, ImageContent, TextContent
 
+from . import __version__
 from .actions import SafetyCheckPending, normalize_actions
 from .config import Config, NotConfigured, load_config
 from .transport import make_transport
@@ -42,7 +43,7 @@ def build_server(config: Config | None = None, transport=None) -> MCPServer:
     if problem is None and transport is None:
         transport = make_transport(config)
 
-    server = MCPServer(name="vm-hands", instructions=INSTRUCTIONS)
+    server = MCPServer(name="vm-hands", version=__version__, instructions=INSTRUCTIONS)
 
     def unconfigured() -> CallToolResult:
         return _text(f"vm-hands is not configured: {problem}. Set VM_HANDS_TRANSPORT (wsl | docker | native) "
