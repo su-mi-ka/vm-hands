@@ -1,0 +1,26 @@
+# vm-hands as one container: the MCP server and the screen it drives, together.
+# The server talks MCP over stdio and drives its own virtual screen (transport=native).
+#   docker build -f Dockerfile.mcp -t vm-hands-mcp .
+#   docker run -i --rm --shm-size=1g vm-hands-mcp
+FROM debian:bookworm-slim
+
+LABEL io.modelcontextprotocol.server.name="io.github.su-mi-ka/vm-hands"
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      xvfb openbox xdotool imagemagick firefox-esr python3 python3-venv bash ca-certificates fonts-noto-cjk \
+ && rm -rf /var/lib/apt/lists/* \
+ && useradd --create-home --shell /bin/bash agent
+
+COPY pyproject.toml README.md LICENSE /opt/vm-hands/
+COPY vm_hands /opt/vm-hands/vm_hands
+RUN python3 -m venv /opt/venv \
+ && /opt/venv/bin/pip install --no-cache-dir /opt/vm-hands
+
+ENV PATH=/opt/venv/bin:$PATH \
+    VM_HANDS_TRANSPORT=native \
+    VM_HANDS_FIREFOX=firefox-esr \
+    VM_HANDS_WM=openbox
+USER agent
+WORKDIR /home/agent
+ENTRYPOINT ["vm-hands", "serve"]
