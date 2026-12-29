@@ -1,0 +1,58 @@
+name: publish
+
+# Runs only when a version tag (v0.1.0, ...) is pushed.
+# Builds Dockerfile.mcp, pushes it to ghcr.io, then lists it on the MCP Registry.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tag, server.json and the package agree
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          json=$(python3 -c 'import json;print(json.load(open("server.json"))["version"])')
+          pkg=$(python3 -c 'import json;print(json.load(open("server.json"))["packages"][0]["identifier"].rsplit(":",1)[1])')
+          code=$(python3 -c 'import re;print(re.search(r"__version__\s*=\s*\"([^\"]+)\"", open("vm_hands/__init__.py").read()).group(1))')
+          echo "tag=$tag server.json=$json image=$pkg code=$code"
+          test "$tag" = "$json" && test "$tag" = "$pkg" && test "$tag" = "$code"
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.mcp
+          push: true
+          tags: ghcr.io/su-mi-ka/vm-hands:${{ github.ref_name }}
+          labels: org.opencontainers.image.source=https://github.com/su-mi-ka/vm-hands
+
+      - name: Retag without the v
+        run: |
+          docker buildx imagetools create \
+            -t "ghcr.io/su-mi-ka/vm-hands:${GITHUB_REF_NAME#v}" \
+            "ghcr.io/su-mi-ka/vm-hands:${GITHUB_REF_NAME}"
+
+      - name: Install mcp-publisher
+        run: |
+          os=$(uname -s | tr '[:upper:]' '[:lower:]')
+          arch=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_${os}_${arch}.tar.gz" | tar xz mcp-publisher
+
+      - name: Publish to the MCP Registry
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
