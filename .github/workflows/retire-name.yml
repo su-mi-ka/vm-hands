@@ -1,0 +1,29 @@
+name: retire-name
+
+# Run by hand: marks a name this project no longer uses as deprecated on the MCP Registry.
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: The old server name
+        required: true
+      message:
+        description: Where to go instead
+        required: true
+
+permissions:
+  id-token: write
+
+jobs:
+  retire:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install mcp-publisher
+        run: curl -fsSL https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz | tar xz mcp-publisher
+      - name: Mark as deprecated
+        env:
+          NAME: ${{ inputs.name }}
+          MESSAGE: ${{ inputs.message }}
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher status --status deprecated --message "$MESSAGE" --all-versions -y "$NAME"

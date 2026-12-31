@@ -1,17 +1,17 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.su-mi-ka/vm-hands",
+  "name": "io.github.su-mi-ka/vm-hands-computer-use",
   "title": "vm-hands",
   "description": "A virtual machine with its own screen: computer-use actions, a Firefox, and bash, over MCP.",
   "repository": {
     "url": "https://github.com/su-mi-ka/vm-hands",
     "source": "github"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/su-mi-ka/vm-hands:0.1.0",
+      "identifier": "ghcr.io/su-mi-ka/vm-hands:0.1.1",
       "transport": {
         "type": "stdio"
       }

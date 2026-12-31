@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vm-hands"
-version = "0.1.0"
+version = "0.1.1"
 description = "Give any AI agent a virtual machine it can see and drive: GPT computer-use actions, a browser and a Linux shell over MCP, with a viewer that lets a person take control."
 readme = "README.md"
 requires-python = ">=3.11"

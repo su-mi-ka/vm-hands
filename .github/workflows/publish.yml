@@ -40,6 +40,9 @@ jobs:
           tags: ghcr.io/su-mi-ka/vm-hands:${{ github.ref_name }}
           labels: org.opencontainers.image.source=https://github.com/su-mi-ka/vm-hands
 
+      - name: The container answers over MCP
+        run: python3 tests/container_smoke.py "ghcr.io/su-mi-ka/vm-hands:${GITHUB_REF_NAME}"
+
       - name: Retag without the v
         run: |
           docker buildx imagetools create \

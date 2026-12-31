@@ -2,4 +2,4 @@
 
 The actions follow the OpenAI computer-use guide, so a model's computer_call can be passed through as is.
 """
-__version__ = "0.1.0"
+__version__ = "0.1.1"

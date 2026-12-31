@@ -4,7 +4,7 @@
 #   docker run -i --rm --shm-size=1g vm-hands-mcp
 FROM debian:bookworm-slim
 
-LABEL io.modelcontextprotocol.server.name="io.github.su-mi-ka/vm-hands"
+LABEL io.modelcontextprotocol.server.name="io.github.su-mi-ka/vm-hands-computer-use"
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
