@@ -7,7 +7,20 @@ computer-use と同じ手）、仮想マシンの中の Firefox、Linux のシ�
 
 ## いちばん短い始め方（Docker と Claude Code）
 
-クローンは要りません。最初の一行で仮想マシンを作ります。数分かかって、大きさは 1.4GB ほどです。
+一行です。画面と Firefox と MCP のサーバーが、もう箱に入っています。クローンも、組み立ても、設定も要りません。
+
+```
+claude mcp add vm-hands -- docker run -i --rm --shm-size=1g ghcr.io/su-mi-ka/vm-hands:0.1.1
+```
+
+先に `docker pull ghcr.io/su-mi-ka/vm-hands:0.1.1` を打っておいてください。最初の一回で箱を取り寄せながら
+起きると、待ちきれずに「繋がらない」と言われることがあります。あとは「仮想マシンでこの頁を開いて、画面を見せて」と
+頼むだけです。`--rm` で毎回まっさらな機械になるので、中で作ったファイルは終わると消えます。
+
+## 窓で見ながら使う始め方
+
+画面を窓で見て、自分でも操作を取りたい時は、仮想マシンを別のコンテナにします。最初の一行で組み立てます。
+数分かかって、大きさは 1.4GB ほどです。
 
 ```
 docker build -t vm-hands-vm https://github.com/su-mi-ka/vm-hands.git
@@ -16,7 +29,7 @@ pip install git+https://github.com/su-mi-ka/vm-hands
 claude mcp add vm-hands -e VM_HANDS_TRANSPORT=docker -e VM_HANDS_TARGET=vm-hands-vm -e VM_HANDS_USER=agent -e VM_HANDS_WM=openbox -- vm-hands serve
 ```
 
-あとは「仮想マシンでこの頁を開いて、画面を見せて」と頼むだけです。`vm-hands` が見つからないと
+窓は `vm-hands view` で開きます（同じ `VM_HANDS_*` の設定を渡します）。`vm-hands` が見つからないと
 言われたら、入れた場所のフルパスで書いてください。
 
 ## しくみ

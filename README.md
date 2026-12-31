@@ -15,7 +15,20 @@ lets you **Take control** at any moment and **Give back** when you are done.
 
 ## Quick start (Docker, Claude Code)
 
-No clone needed. The first line builds the VM and takes a few minutes; the image is about 1.4 GB.
+One line. The image already holds the screen, Firefox and the MCP server; nothing to clone, build or configure.
+
+```
+claude mcp add vm-hands -- docker run -i --rm --shm-size=1g ghcr.io/su-mi-ka/vm-hands:0.1.1
+```
+
+Run `docker pull ghcr.io/su-mi-ka/vm-hands:0.1.1` first: a client may give up if the very first
+start has to download the image. Then ask your agent to open a page in the VM and show you the screen.
+`--rm` gives you a fresh machine every time, so files made inside are gone when the session ends.
+
+## Quick start with the viewer
+
+To watch the screen in a window and **Take control** yourself, keep the VM as its own container. The
+first line builds it and takes a few minutes; the image is about 1.4 GB.
 
 ```
 docker build -t vm-hands-vm https://github.com/su-mi-ka/vm-hands.git
@@ -24,7 +37,7 @@ pip install git+https://github.com/su-mi-ka/vm-hands
 claude mcp add vm-hands -e VM_HANDS_TRANSPORT=docker -e VM_HANDS_TARGET=vm-hands-vm -e VM_HANDS_USER=agent -e VM_HANDS_WM=openbox -- vm-hands serve
 ```
 
-Then ask your agent to open a page in the VM and show you the screen. If the client cannot find
+Start the window with `vm-hands view` (same `VM_HANDS_*` settings). If the client cannot find
 `vm-hands`, write the full path of the installed command instead.
 
 ## How it fits together

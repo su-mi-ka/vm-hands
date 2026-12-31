@@ -1,0 +1,24 @@
+name: quick start
+
+# Does the one line in the README still work for a stranger? No login: the image is pulled
+# anonymously, exactly the tag the README names, and driven over MCP.
+on:
+  push:
+    branches: [main, master]
+    paths: ["README.md", "README_ja.md", "tests/container_smoke.py", ".github/workflows/quick-start.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  try-it:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Both READMEs name one and the same image
+        run: |
+          grep -ho 'ghcr.io/su-mi-ka/vm-hands:[0-9.]*[0-9]' README.md README_ja.md | sort -u | tee images.txt
+          test "$(wc -l < images.txt)" = 1
+      - run: docker pull "$(cat images.txt)"
+      - run: python3 tests/container_smoke.py "$(cat images.txt)"

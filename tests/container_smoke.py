@@ -49,7 +49,10 @@ try:
     assert pictures and base64.b64decode(pictures[0]["data"]).startswith(b"\x89PNG"), "no PNG came back"
     _, text = call(4, "shell", {"cmd": "echo $((6*7))"})
     assert "42" in text, text
-    print("ok: three tools, a screenshot, and a shell answer")
+    call(5, "browser", {"op": "open", "url": "https://example.com"})
+    _, text = call(6, "browser", {"op": "text"})
+    assert "Example Domain" in text, text
+    print("ok: three tools, a screenshot, a shell answer, and a page read in Firefox")
 finally:
     watchdog.cancel()
     proc.kill()
