@@ -11,7 +11,8 @@ import threading
 image = sys.argv[1]
 proc = subprocess.Popen(["docker", "run", "-i", "--rm", "--shm-size=1g", image],
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding="utf-8")
-threading.Timer(240, proc.kill).start()
+watchdog = threading.Timer(240, proc.kill)
+watchdog.start()
 
 
 def send(message):
@@ -50,4 +51,5 @@ try:
     assert "42" in text, text
     print("ok: three tools, a screenshot, and a shell answer")
 finally:
+    watchdog.cancel()
     proc.kill()
