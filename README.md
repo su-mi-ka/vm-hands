@@ -1,5 +1,7 @@
 # vm-hands
 
+[![vm-hands MCP server](https://glama.ai/mcp/servers/su-mi-ka/vm-hands/badges/score.svg)](https://glama.ai/mcp/servers/su-mi-ka/vm-hands)
+
 Give any AI agent a virtual machine it can see and drive: the mouse and keyboard
 (the same actions as the OpenAI computer-use tool), the VM's Firefox, and a Linux shell,
 served over MCP. A small viewer window shows the VM's screen while the agent works, and
